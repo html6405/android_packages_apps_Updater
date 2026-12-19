@@ -18,4 +18,8 @@
         android:id="@+id/menu_show_changelog"
         android:title="@string/menu_show_changelog"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_report_issue"
+        android:title="@string/menu_report_issue"
+        app:showAsAction="never" />
 </menu>

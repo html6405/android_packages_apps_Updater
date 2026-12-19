@@ -179,6 +179,11 @@ public class Utils {
         return context.getString(R.string.menu_changelog_url, device);
     }
 
+    public static String getReportIssueURL(Context context) {
+        return context.getString(R.string.report_issue_url,
+                SystemProperties.get(Constants.PROP_DEVICE));
+    }
+
     public static void triggerUpdate(Context context, String downloadId) {
         final Intent intent = new Intent(context, UpdaterService.class);
         intent.setAction(UpdaterService.ACTION_INSTALL_UPDATE);

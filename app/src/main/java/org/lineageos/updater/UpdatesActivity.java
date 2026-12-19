@@ -266,6 +266,7 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_toolbar, menu);
+        menu.findItem(R.id.menu_report_issue).setVisible(!Utils.getReportIssueURL(this).isEmpty());
         return super.onCreateOptionsMenu(menu);
     }
 
@@ -278,9 +279,10 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
         } else if (itemId == R.id.menu_preferences) {
             showPreferencesDialog();
             return true;
-        } else if (itemId == R.id.menu_show_changelog) {
-            Intent openUrl = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse(Utils.getChangelogURL(this)));
+        } else if (itemId == R.id.menu_show_changelog || itemId == R.id.menu_report_issue) {
+            String url = itemId == R.id.menu_show_changelog ? Utils.getChangelogURL(this)
+                    : Utils.getReportIssueURL(this);
+            Intent openUrl = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             startActivity(openUrl);
             return true;
         } else if (itemId == R.id.menu_local_update) {
